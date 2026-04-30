@@ -1,0 +1,48 @@
+cabal-version:   3.8
+name:            check-contrast
+version:         0.1.0.0
+license:         NONE
+author:          vgarzareyna
+maintainer:      vgarzareyna@gmail.com
+build-type:      Simple
+extra-doc-files: CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:  
+        , ColorContrast
+        , RGBA
+    build-depends:    
+        , base ^>=4.18.3.0
+    hs-source-dirs:   src
+    default-language: GHC2021
+
+executable check-contrast
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:
+        , base ^>=4.18.3.0
+        , random
+        , check-contrast
+
+    hs-source-dirs:   app
+    default-language: GHC2021
+
+test-suite check-contrast-test
+    import:           warnings
+    default-language: GHC2021
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Main.hs
+    other-modules:    
+        , Utils
+        , ColorContrastSpec
+        , RGBASpec
+    build-depends:
+        , base ^>=4.18.3.0
+        , check-contrast
+        , hspec
+        , QuickCheck
