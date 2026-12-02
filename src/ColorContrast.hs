@@ -20,9 +20,8 @@ type CRatio a = (RealFrac a, Floating a)
 
 tenN :: Int -> Rational -> Rational
 tenN n
- | n >= 0 = (* 10 ^ n)
- | n <  0 = (/ 10 ^ (-n))
- | otherwise = error "this shouldn't happen"
+ | n >= 0    = (* 10 ^ n)
+ | otherwise = (/ 10 ^ (-n))
 
 decN :: Int -> Rational -> Rational
 decN n = (tenN . negate $ n) . fromIntegral @Integer . floor . tenN n
